@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FZ-Media AutoPilot | Premium Content Automation Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome Icons for glowing futuristic aesthetics -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- --- HEADER --- -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">FZ</div>
+        <div class="brand-text">
+          <h1>FZ-MEDIA AUTOPILOT</h1>
+          <span>Content Automation Engine</span>
+        </div>
+      </div>
+      
+      <div class="header-status">
+        <!-- Draggable Bookmarklet Tool -->
+        <a id="bookmarklet-link" class="bookmarklet-btn" href="javascript:(function(){const t=document.title,u=window.location.href;window.open('D:/Rifat Work/FZ-Media/automation tool/index.html?topic='+encodeURIComponent(t)+'&url='+encodeURIComponent(u),'_blank')})()" title="Drag this button to your bookmark bar for 1-click curation!">
+          <i class="fa-solid fa-bookmark"></i> Drag to Bookmark Bar: FZ Curator
+        </a>
+        
+        <!-- Local Automation Server Status -->
+        <div id="server-status" class="server-badge">
+          <span class="pulse"></span> <span id="server-status-text">Server: Offline</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- --- MAIN GRID --- -->
+    <main class="main-grid">
+      
+      <!-- LEFT PANEL: WRITER AND CONTROLS -->
+      <section class="glass-panel" id="panel-writer">
+        <div class="panel-title">
+          <span><i class="fa-solid fa-wand-magic-sparkles"></i> AI Post Architect</span>
+          <span style="font-size: 11px; color: var(--accent); font-weight: 700;">STEP 1</span>
+        </div>
+        
+        <!-- Topic Input -->
+        <div class="form-group">
+          <label for="input-topic">WHAT IS YOUR POST ABOUT?</label>
+          <input type="text" id="input-topic" placeholder="e.g. 5 secrets to scaling content automation for agencies..." value="5 keys to scale FZ-Media Content Automation">
+        </div>
+        
+        <!-- Presets Tone & Framework -->
+        <div class="form-group">
+          <label>BRAND PERSONA SELECTOR</label>
+          <div class="persona-grid">
+            <div class="persona-card active" data-persona="visionary">
+              <i class="fa-solid fa-eye"></i>
+              <span>Visionary Leader</span>
+            </div>
+            <div class="persona-card" data-persona="growth">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Growth Hacker</span>
+            </div>
+            <div class="persona-card" data-persona="creative">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>Creative Storyteller</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tone-sliders">
+          <div class="slider-container">
+            <div class="slider-label">
+              <span>🧠 Professional</span>
+              <span id="label-prof">75%</span>
+            </div>
+            <input type="range" id="slider-prof" min="0" max="100" value="75">
+          </div>
+          <div class="slider-container">
+            <div class="slider-label">
+              <span>🔥 Humor & Hype</span>
+              <span id="label-humor">25%</span>
+            </div>
+            <input type="range" id="slider-humor" min="0" max="100" value="25">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="select-framework">COPYWRITING FRAMEWORK</label>
+          <select id="select-framework">
+            <option value="aida">AIDA Framework (Attention - Interest - Desire - Action)</option>
+            <option value="pas">PAS Framework (Problem - Agitate - Solve)</option>
+            <option value="listicle">Growth Listicle (High value scannable bullets)</option>
+            <option value="story">Narrative Hook (Engaging personal branding story)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="btn-generate">
+          <i class="fa-solid fa-bolt"></i> Generate Brand Draft
+        </button>
+
+        <!-- Dynamic Post Editor Area -->
+        <div class="form-group" style="margin-top: 10px;">
+          <label for="editor-body">EDIT POST CONTENT</label>
+          <textarea id="editor-body" rows="9" placeholder="Your generated post text will compile here... You can freely edit before publishing."></textarea>
+        </div>
+
+        <!-- Readability & Counters Area -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-val" id="stat-chars">0</div>
+            <div class="stat-lbl">Characters</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="stat-words">0</div>
+            <div class="stat-lbl">Words</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="stat-readability">94%</div>
+            <div class="stat-lbl">Readability</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="stat-density">Perfect</div>
+            <div class="stat-lbl">Algorithm Score</div>
+          </div>
+        </div>
+
+        <!-- Call to Action Buttons -->
+        <div class="button-row">
+          <button class="btn btn-secondary" id="btn-copy">
+            <i class="fa-regular fa-copy"></i> Copy Post Text
+          </button>
+          
+          <button class="btn btn-secondary" id="btn-webhook">
+            <i class="fa-solid fa-paper-plane"></i> Publish to Webhook
+          </button>
+          
+          <button class="btn btn-primary" id="btn-puppeteer" disabled>
+            <i class="fa-solid fa-robot"></i> Run Auto-Posting
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: INTERACTIVE PREVIEW & ASSETS -->
+      <section class="glass-panel" id="panel-preview">
+        <div class="panel-title">
+          <span><i class="fa-solid fa-desktop"></i> Output & Interactive Previews</span>
+          <span style="font-size: 11px; color: var(--accent); font-weight: 700;">STEP 2</span>
+        </div>
+        
+        <!-- Live Tabs -->
+        <div class="tabs-container">
+          <button class="tab-btn active" data-tab="linkedin">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </button>
+          <button class="tab-btn" data-tab="twitter">
+            <i class="fa-brands fa-square-x-twitter"></i> Twitter/X
+          </button>
+          <button class="tab-btn" data-tab="facebook">
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </button>
+          <button class="tab-btn" data-tab="banner">
+            <i class="fa-solid fa-image"></i> Graphic Designer
+          </button>
+          <button class="tab-btn" data-tab="hashtags">
+            <i class="fa-solid fa-hashtag"></i> Hashtags Hub
+          </button>
+          <button class="tab-btn" data-tab="comments">
+            <i class="fa-solid fa-comments"></i> Comments Planner
+          </button>
+        </div>
+
+        <!-- Live Mockups Frame -->
+        <div class="mockup-container">
+          
+          <!-- LinkedIn Live View -->
+          <div class="mockup-frame" id="tab-content-linkedin">
+            <div class="mockup-linkedin">
+              <div class="linkedin-header">
+                <div class="linkedin-avatar">FZ</div>
+                <div class="linkedin-meta">
+                  <div class="linkedin-name">FZ-Media AutoPilot</div>
+                  <div class="linkedin-title">Digital Strategy & Content Automation</div>
+                  <div class="linkedin-time">Just now • <i class="fa-solid fa-earth-americas"></i></div>
+                </div>
+              </div>
+              <div class="linkedin-body" id="preview-linkedin">Your LinkedIn post will preview here live as you type...</div>
+              <div class="linkedin-banner" id="banner-in-linkedin" style="display: none;">
+                <img id="linkedin-banner-img" class="preview-banner-render" src="" alt="Post Preview Media">
+              </div>
+            </div>
+          </div>
+
+          <!-- Twitter Live View -->
+          <div class="mockup-frame" id="tab-content-twitter" style="display: none;">
+            <div class="mockup-twitter">
+              <div class="twitter-header">
+                <div class="twitter-avatar">FZ</div>
+                <div class="twitter-meta">
+                  <div class="twitter-name">FZ-Media</div>
+                  <div class="twitter-handle">@fzmedia • Just now</div>
+                </div>
+              </div>
+              <div class="twitter-body" id="preview-twitter">Your Twitter post will preview here live as you type...</div>
+              <div class="twitter-banner" id="banner-in-twitter" style="display: none;">
+                <img id="twitter-banner-img" class="preview-banner-render" src="" alt="Tweet Preview Media">
+              </div>
+            </div>
+          </div>
+
+          <!-- Facebook Live View -->
+          <div class="mockup-frame" id="tab-content-facebook" style="display: none;">
+            <div class="mockup-facebook">
+              <div class="facebook-header">
+                <div class="facebook-avatar">FZ</div>
+                <div class="facebook-meta">
+                  <div class="facebook-name">FZ-Media</div>
+                  <div class="facebook-time">Just now • <i class="fa-solid fa-users"></i></div>
+                </div>
+              </div>
+              <div class="facebook-body" id="preview-facebook">Your Facebook post will preview here live as you type...</div>
+              <div class="facebook-banner" id="banner-in-facebook" style="display: none;">
+                <img id="facebook-banner-img" class="preview-banner-render" src="" alt="Facebook Preview Media">
+              </div>
+            </div>
+          </div>
+
+          <!-- Graphic Designer Panel -->
+          <div class="mockup-frame" id="tab-content-banner" style="display: none;">
+            <div class="canvas-panel">
+              
+              <!-- Built-in Graphic Live Viewport -->
+              <div class="canvas-viewport-wrapper">
+                <div id="canvas-viewport" class="canvas-viewport">
+                  <div class="canvas-logo-tag">⚡ FZ-MEDIA</div>
+                  <div class="canvas-text-area">Dynamic graphic templates render here...</div>
+                  <div class="canvas-footer">
+                    <span class="canvas-sub-tag">MEDIA INTEL & STRATEGY</span>
+                    <span class="canvas-brand-url">fzmedia.digital</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Graphic controls -->
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="form-group">
+                  <label for="input-banner-text">HEADLINE TEXT</label>
+                  <textarea id="input-banner-text" rows="2" style="font-size: 12px; padding: 8px;">Scale FZ-Media Content</textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label>BACKGROUND GRADIENT</label>
+                  <div class="gradient-selector">
+                    <div class="grad-bubble active" data-grad="obsidian" style="background: linear-gradient(135deg, #0F0F12, #1F1F2A);" title="FZ Obsidian"></div>
+                    <div class="grad-bubble" data-grad="cyberpunk" style="background: linear-gradient(135deg, #7C3AED, #DB2777);" title="Cyber Violet"></div>
+                    <div class="grad-bubble" data-grad="ocean" style="background: linear-gradient(135deg, #06B6D4, #2563EB);" title="Cobalt Blue"></div>
+                    <div class="grad-bubble" data-grad="sunset" style="background: linear-gradient(135deg, #F59E0B, #EF4444);" title="Solar Glow"></div>
+                    <div class="grad-bubble" data-grad="emerald" style="background: linear-gradient(135deg, #10B981, #065F46);" title="Mint Fresh"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="slider-label" style="margin-bottom: 2px;">
+                    <label>FONT SIZE</label>
+                    <span id="label-font-size" style="font-size: 11px; font-weight: bold; color: var(--accent);">24px</span>
+                  </div>
+                  <input type="range" id="slider-font-size" min="14" max="38" value="24">
+                </div>
+
+                <button class="btn btn-primary" id="btn-export-canvas" style="padding: 8px; font-size: 12px;">
+                  <i class="fa-solid fa-download"></i> Download Graphic PNG
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- HASHTAGS HUB TAB -->
+          <div class="mockup-frame" id="tab-content-hashtags" style="display: none;">
+            <div style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+              <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-glow); padding-bottom: 10px;">
+                <span style="font-family: var(--font-display); font-weight: 600; font-size: 14px;"><i class="fa-solid fa-hashtag"></i> Hashtags Optimizer Hub</span>
+                <span style="font-size: 10px; color: var(--accent); font-weight: 700; background: rgba(6, 182, 212, 0.1); padding: 2px 8px; border-radius: 10px;">ALGORITHM SCORE: PERFECT</span>
+              </div>
+              
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
+                  💡 Click on any hashtag pill badge below to <b>instantly inject or remove</b> it from your main post draft!
+                </div>
+                
+                <div class="form-group">
+                  <label>🏢 BRAND HASHTAGS</label>
+                  <div class="gradient-selector" id="brand-tags" style="gap: 6px;">
+                    <!-- Filled dynamically -->
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>🧠 INDUSTRY & NICHE TAGS</label>
+                  <div class="gradient-selector" id="niche-tags" style="gap: 6px;">
+                    <!-- Filled dynamically -->
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>🔥 VIRAL GROWTH TAGS</label>
+                  <div class="gradient-selector" id="viral-tags" style="gap: 6px;">
+                    <!-- Filled dynamically -->
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; border-top: 1px dashed var(--border-glow); padding-top: 12px; align-items: center; justify-content: space-between;">
+                  <span style="font-size: 11px; color: var(--success); font-weight: 600;"><i class="fa-solid fa-chart-simple"></i> Expected reach multiplier: 2.4x</span>
+                  <button class="btn btn-primary" id="btn-copy-hashtags" style="padding: 8px 16px; font-size: 11px; max-width: 180px;">
+                    <i class="fa-regular fa-copy"></i> Copy Tag Stack
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMMENTS PLANNER TAB -->
+          <div class="mockup-frame" id="tab-content-comments" style="display: none;">
+            <div style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+              <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-glow); padding-bottom: 10px;">
+                <span style="font-family: var(--font-display); font-weight: 600; font-size: 14px;"><i class="fa-solid fa-comments"></i> Algorithmic Comments & Replies Planner</span>
+                <span style="font-size: 10px; color: var(--warning); font-weight: 700; background: rgba(245, 158, 11, 0.1); padding: 2px 8px; border-radius: 10px;">BOOST CTR</span>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: start;">
+                <!-- First Comment Planner -->
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <div class="form-group">
+                    <label>💬 ALGORITHMIC FIRST COMMENT (DRAFT)</label>
+                    <textarea id="comment-body" rows="6" style="font-size: 12px; padding: 10px; line-height: 1.45;" placeholder="Your first comment containing call to action link..."></textarea>
+                  </div>
+                  <button class="btn btn-primary" id="btn-copy-first-comment" style="padding: 8px 16px; font-size: 11px;">
+                    <i class="fa-regular fa-copy"></i> Copy First Comment
+                  </button>
+                </div>
+
+                 <!-- Reply templates -->
+                 <div style="display: flex; flex-direction: column; gap: 12px;">
+                   <label style="display: flex; justify-content: space-between; align-items: center;">
+                     <span><i class="fa-solid fa-reply-all"></i> ENGAGEMENT REPLIES</span>
+                     <span id="btn-refresh-replies" style="font-size: 10px; color: var(--accent); cursor: pointer; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 4px;" title="Load more engagement reply templates!">
+                       <i class="fa-solid fa-arrows-rotate"></i> Load More
+                     </span>
+                   </label>
+                   <div id="reply-templates-box" style="display: flex; flex-direction: column; gap: 10px; max-height: 200px; overflow-y: auto; padding-right: 6px;">
+                     <!-- Filled dynamically -->
+                   </div>
+                </div>
+              </div>
+
+              <div style="border-top: 1px dashed var(--border-glow); padding-top: 10px; font-size: 10px; color: var(--text-dim); line-height: 1.45;">
+                💡 <b>Algorithmic Tip:</b> Never post links in the main text of your social posts. Put them in the <b>First Comment</b> instead. LinkedIn/Twitter/Facebook heavily penalize posts containing outbound links to keep users on their sites.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Advanced Webhook Settings Drawer -->
+        <div class="form-group" style="border-top: 1px solid var(--border-glow); padding-top: 16px;">
+          <div class="config-header" id="btn-config-toggle">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.5px;"><i class="fa-solid fa-sliders"></i> WEBHOOK & ENDPOINT MAPPING</span>
+            <i class="fa-solid fa-chevron-down" id="config-chevron"></i>
+          </div>
+          
+          <div class="config-content" id="config-panel">
+            <div class="form-group">
+              <label for="automation-server-url">AUTOMATION SERVER URL (ENDPOINT)</label>
+              <input type="text" id="automation-server-url" placeholder="http://localhost:3001" value="http://localhost:3001">
+            </div>
+            <div class="form-group">
+              <label for="webhook-url">WEBHOOK URL (ZAPIER / MAKE.COM)</label>
+              <input type="text" id="webhook-url" placeholder="https://hooks.zapier.com/hooks/catch/..." value="">
+            </div>
+            <div class="form-group">
+              <label>PAYLOAD FIELD MAPPINGS (JSON)</label>
+              <textarea id="webhook-payload" rows="4" style="font-family: monospace; font-size: 11px; color: var(--accent); background: rgba(0,0,0,0.4);">
+{
+  "title": "{{title}}",
+  "post_body": "{{body}}",
+  "brand": "FZ-Media",
+  "generated_at": "{{timestamp}}"
+}
+              </textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Activity Log Terminal -->
+        <div class="form-group">
+          <label>ACTIVITY LOG TERMINAL</label>
+          <div class="log-box" id="activity-log">
+            <div class="log-entry">
+              <span class="log-time">[15:52]</span>
+              <span class="log-info">FZ-Media AutoPilot initialized successfully. Standby.</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Script Declarations -->
+  <script src="js/templates.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
